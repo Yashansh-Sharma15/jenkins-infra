@@ -75,35 +75,35 @@ pipeline {
                     env.SETUP_SQUID_PROXY = "true"
 
                     if (env.OCP_RELEASE == "4.12") {
-                        env.REDHAT_RELEASE = "9.8"
+                        env.REDHAT_RELEASE = "9.9"
                         env.GOLANG_TARBALL = "https://golang.org/dl/go1.18.6.linux-ppc64le.tar.gz"
                     }
                     else if (env.OCP_RELEASE == "4.13"){
-                        env.REDHAT_RELEASE = "9.8"
+                        env.REDHAT_RELEASE = "9.9"
                         env.GOLANG_TARBALL = "https://golang.org/dl/go1.19.linux-ppc64le.tar.gz"
                     }
                     else if (env.OCP_RELEASE == "4.14") {
-                        env.REDHAT_RELEASE = "9.8"
+                        env.REDHAT_RELEASE = "9.9"
                         env.GOLANG_TARBALL = "https://golang.org/dl/go1.20.linux-ppc64le.tar.gz"
                     }
                     else if (env.OCP_RELEASE == "4.15") {
-                        env.REDHAT_RELEASE = "9.8"
+                        env.REDHAT_RELEASE = "9.9"
                         env.GOLANG_TARBALL = "https://golang.org/dl/go1.22.0.linux-ppc64le.tar.gz"
                     }
                     else if (env.OCP_RELEASE == "4.16"){
-                        env.REDHAT_RELEASE = "9.8"
+                        env.REDHAT_RELEASE = "9.9"
                         env.GOLANG_TARBALL = "https://golang.org/dl/go1.22.0.linux-ppc64le.tar.gz"
                     }
                     else if (env.OCP_RELEASE == "4.17") {
-                        env.REDHAT_RELEASE = "9.8"
+                        env.REDHAT_RELEASE = "9.9"
                         env.GOLANG_TARBALL = "https://golang.org/dl/go1.22.4.linux-ppc64le.tar.gz"
                     }
                     else if (env.OCP_RELEASE == "4.18"){
-                        env.REDHAT_RELEASE = "9.8"
+                        env.REDHAT_RELEASE = "9.9"
                         env.GOLANG_TARBALL = "https://golang.org/dl/go1.22.4.linux-ppc64le.tar.gz"
                     }
                     else {
-                        env.REDHAT_RELEASE = "9.8"
+                        env.REDHAT_RELEASE = "9.9"
                         env.GOLANG_TARBALL = "https://golang.org/dl/go1.23.4.linux-ppc64le.tar.gz"
                     }
                     // Added a condition for RHCOS_RELEASE to be set to 4.19 for OCP 4.20/4.21
@@ -111,7 +111,7 @@ pipeline {
                         env.RHCOS_RELEASE = "4.19"
                     }
                     else if (env.OCP_RELEASE == "4.22" || env.OCP_RELEASE == "5.0") {
-                        env.RHCOS_RELEASE = "9.8"
+                        env.RHCOS_RELEASE = "9.9"
                     }
                     else {
                         env.RHCOS_RELEASE = env.OCP_RELEASE
@@ -299,7 +299,7 @@ pipeline {
                             if [ ! -s "${WORKSPACE}/deploy/terraform_outputs.txt" ]; then
                                 make terraform:output TERRAFORM_DIR=.${TARGET} > ${WORKSPACE}/deploy/terraform_outputs.txt 2>/dev/null || true
                             fi
-                            export JIRA_BASE_URL="https://jsw.ibm.com"
+                            export JIRA_BASE_URL="https://ibm-infrastructure.atlassian.net"
                             chmod +x ${scriptPath} || true
                             python3 ${scriptPath} post-report \
                                 --issue "${jiraIssue}" \

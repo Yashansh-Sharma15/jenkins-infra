@@ -21,7 +21,7 @@ import urllib.request
 import urllib.error
 import ssl
 
-JIRA_BASE_URL = os.environ.get("JIRA_BASE_URL", "https://jsw.ibm.com").rstrip("/")
+JIRA_BASE_URL = os.environ.get("JIRA_BASE_URL", "https://ibm-infrastructure.atlassian.net").rstrip("/")
 JIRA_API_TOKEN = os.environ.get("JIRA_API_TOKEN", "")
 
 def get_ssl_context():

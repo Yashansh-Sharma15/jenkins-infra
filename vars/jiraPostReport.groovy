@@ -51,7 +51,7 @@ def call(Map config = [:]) {
 
             echo "Posting summary report and attachments to Jira Issue: ${issue}..."
             sh """
-                export JIRA_BASE_URL="https://jsw.ibm.com"
+                export JIRA_BASE_URL="https://ibm-infrastructure.atlassian.net"
                 chmod +x ${scriptPath} || true
                 ${cmd} || true
             """

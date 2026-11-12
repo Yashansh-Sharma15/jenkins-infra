@@ -38,7 +38,7 @@ def call(Map config = [:]) {
                       "--output-file \"${WORKSPACE}/jira_ticket_id.txt\""
 
             sh """
-                export JIRA_BASE_URL="https://jsw.ibm.com"
+                export JIRA_BASE_URL="https://ibm-infrastructure.atlassian.net"
                 chmod +x ${scriptPath} || true
                 ${cmd} || true
             """
